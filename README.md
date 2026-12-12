@@ -1,122 +1,99 @@
 # Kaggle & Data Science Projects
 
-End-to-end machine learning projects built to demonstrate the full 
-data science workflow: EDA → modeling → evaluation → explainability.
+End-to-end machine learning projects built to sharpen modeling judgment: framing, validation, baselines, model choice, tuning, error analysis.
 
-Background: Data Engineer at an electric utility in Pittsburgh, PA.
-Currently pursuing an MS in Data Science.
-Goal: Become a full-stack Data Scientist — scope, build, deploy, and 
-maintain ML solutions end-to-end.
+Background: Data engineer at an electric utility in Pittsburgh, PA. MS in Data Science (Pitt). Goal: full-stack data scientist — scope, build, deploy, and maintain ML solutions.
+
+**Working docs:** each project folder is self-contained (`README.md` + `scratchpad.md`). Repo [`SCRATCHPAD.md`](./SCRATCHPAD.md) is an index only.
+
+**Local tooling:** `scripts/` + `.venv/` + `data/<competition>/`. Use the `/kaggle` skill. Submissions are prepared as `submission.csv` only; nothing is submitted without an explicit go-ahead.
 
 ---
 
-## Completed Projects
+## Status
+
+| Project | Folder | Status |
+|---------|--------|--------|
+| GreenGrid energy forecast | [`greengrid-energy-forecast/`](./greengrid-energy-forecast/) | Submitted (parked) |
+| House Prices | [`house-prices-advanced-regression/`](./house-prices-advanced-regression/) | **In progress** |
+| Titanic | [`titanic-machine-learning-from-disaster/`](./titanic-machine-learning-from-disaster/) | **Active next** |
+| Digit Recognizer | [`digit-recognizer/`](./digit-recognizer/) | Planned |
+| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | Planned |
+| Credit Card Fraud | [`credit-card-fraud/`](./credit-card-fraud/) | Planned |
+| Pittsburgh home-sale propensity | [`pittsburgh-housing-model/`](./pittsburgh-housing-model/) | Planned (deep dive) |
+
+---
+
+## Completed
 
 ### [GreenGrid: Household Energy Consumption Forecasting](./greengrid-energy-forecast/)
+
 https://www.kaggle.com/competitions/green-grid-forecasting-daily-household-energy-consumption
-<br>
-Predicting daily household electricity consumption for 1,500 households 
-over a 14-day window using XGBoost and SHAP explainability.  
-**Validation RMSLE: 0.1559** | 59% improvement over baseline  
+
+Predicting daily household electricity consumption for 1,500 households over a 14-day window using XGBoost and SHAP.  
+**Submitted** — parked; known methodology caveats documented in the project README.
+
 `XGBoost` `SHAP` `Time Series` `Panel Data` `Feature Engineering`
 
 ---
 
-## In Progress
+## In progress
 
 ### [House Prices: Advanced Regression](./house-prices-advanced-regression/)
+
 https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques
-<br>
-Cross-sectional tabular regression on the Ames, Iowa housing dataset 
-(79 features, 1,460 rows). Predicting `SalePrice` with RMSLE metric.  
-Planned approach: XGBoost baseline → LightGBM comparison → domain-informed 
-feature engineering → SHAP explainability.  
+
+Cross-sectional tabular regression on the Ames, Iowa housing dataset (79 features, 1,460 rows). Predicting `SalePrice` with RMSLE.
+
+**Current:** EDA / missing-data prep. Blocking data bug in `MasVnrType` imputation. No model yet. Full state and plan in the [project README](./house-prices-advanced-regression/README.md).
+
 `XGBoost` `LightGBM` `SHAP` `Cross-Sectional Regression` `Categorical Encoding`
 
 ---
 
-## Planned — Problem-Type Tour
+## Planned — problem-type tour
 
-Building baseline competency across the major ML problem types before 
-going deeper on any single one. Each project introduces one new skill 
-dimension.
+Baseline competency across major ML problem types before going deep on any one. Each project adds one skill dimension.
 
-### [Titanic: Machine Learning from Disaster](./titanic/)
-https://www.kaggle.com/competitions/titanic
-<br>
-Binary classification — predict passenger survival (1/0) from tabular 
-features. First classification project.  
-**New skills:** Classification metrics (precision, recall, F1, ROC-AUC), 
-confusion matrix, `predict_proba`, threshold tuning.  
-`Classification` `Binary` `Tabular` `Logistic Regression` `XGBoost`
-
-### [Digit Recognizer](./digit-recognizer/)
-https://www.kaggle.com/competitions/digit-recognizer
-<br>
-Multiclass classification — classify handwritten digits (0–9) from 28×28 
-pixel images. First deep learning project.  
-**New skills:** Image data handling, CNN/MLP in PyTorch or Keras, 
-softmax, categorical cross-entropy.  
-`Deep Learning` `CNN` `Image Classification` `Multiclass` `PyTorch`
-
-### [NLP Getting Started: Disaster Tweets](./disaster-tweets/)
-https://www.kaggle.com/competitions/nlp-getting-started
-<br>
-Binary text classification — predict whether a tweet is about a real 
-disaster. First NLP project.  
-**New skills:** Text preprocessing, TF-IDF, word embeddings, 
-unstructured data handling.  
-`NLP` `Text Classification` `TF-IDF` `Embeddings` `BERT`
-
-### [Credit Card Fraud Detection](./credit-card-fraud/)
-https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
-<br>
-Anomaly detection / imbalanced classification — identify fraudulent 
-transactions (~0.17% of data).  
-**New skills:** Class imbalance handling, SMOTE/undersampling, 
-precision-recall tradeoff, PR-AUC, anomaly detection algorithms.  
-`Anomaly Detection` `Imbalanced Data` `SMOTE` `Isolation Forest`
+| Project | Problem type | Key new skills |
+|---------|--------------|----------------|
+| [Titanic](./titanic-machine-learning-from-disaster/) | Binary classification | Precision/recall/F1/ROC-AUC, `predict_proba`, thresholds |
+| [Digit Recognizer](./digit-recognizer/) | Multiclass / images | CNN/MLP, softmax, categorical cross-entropy |
+| [Disaster Tweets](./disaster-tweets/) | Binary text | TF-IDF, embeddings, unstructured data |
+| [Credit Card Fraud](./credit-card-fraud/) | Imbalanced binary | PR-AUC, SMOTE inside CV, threshold tradeoffs |
 
 ---
 
-## Planned — Deep Dive & Deployment
+## Planned — deep dive
 
-### [Pittsburgh Housing Market Model](./pittsburgh-housing-model/)
-### Pittsburgh Home Sale Propensity Model
-Predict which houses in the Pittsburgh area are most likely to list 
-for sale within a given time window (e.g., 6 months).
+### [Pittsburgh Home Sale Propensity Model](./pittsburgh-housing-model/)
 
-Binary classification problem using Allegheny County property 
-assessment and sales records from the WPRDC. The model scores every 
-property that hasn't recently sold, flagging those most likely to 
-list next. The strongest known predictor is ownership duration — 
-how long the current owner has lived there. Other signals include 
-owner type (primary resident vs. absentee/investor), equity position, 
-property age and condition, and spatial features (density of nearby 
-recent sales, median price of those sales).
-
-This project combines skills from multiple tour projects: binary 
-classification (Titanic), class imbalance (Credit Card Fraud), and 
-real estate domain knowledge (House Prices). The key challenge is 
-data acquisition — joining public county records to build owner 
-histories and spatial features, rather than working with a 
-pre-packaged Kaggle dataset.
-
-**Prerequisites:** Titanic, Credit Card Fraud, House Prices  
-**Data source:** WPRDC — Allegheny County property assessment and 
-sales records  
-**New skills:** Spatial feature engineering, real-world data 
-acquisition and joining, survival analysis, public government datasets  
-`Classification` `Binary` `Spatial Data` `Real Estate` `Survival Analysis` `WPRDC` `Pittsburgh`
-
-**New skills:** FastAPI, Docker, AWS deployment, MLflow, model monitoring.  
-`FastAPI` `Docker` `AWS` `MLflow` `Deployment`
+Predict which Allegheny County properties are most likely to list for sale in the next ~6 months using WPRDC assessment and sales records. Combines tour skills (classification, imbalance, real-estate tabular) with real data acquisition, ownership histories, and spatial features. Optional deployment track: FastAPI, Docker, AWS, MLflow.
 
 ---
 
-## Problem-Type Coverage Matrix
+## Problem-type coverage matrix
 
-| Project | Data Type | Problem Type | Output | Key New Skill |
-|---|---|---|---|---|
-| GreenGrid ✅ | Tabular, temporal | Panel time series forecasting |
-```
+| Project | Data type | Problem type | Output | Key new skill |
+|---------|-----------|--------------|--------|---------------|
+| GreenGrid | Tabular, temporal | Panel forecasting | Continuous kWh | Temporal validation |
+| House Prices | Tabular, cross-sectional | Regression | SalePrice | RMSLE + encoding |
+| Titanic | Tabular | Binary classification | Survived 0/1 | Classification metrics |
+| Digit Recognizer | Image grid | Multiclass | Digit 0–9 | CNN / deep learning |
+| Disaster Tweets | Text | Binary classification | Disaster 0/1 | NLP pipeline |
+| Credit Card Fraud | Tabular, extreme imbalance | Anomaly / binary | Fraud 0/1 | PR-AUC, resampling |
+| Pittsburgh propensity | Public admin + spatial | Rare-event binary | List-likely score | Real data joins |
+
+---
+
+## How we work
+
+1. Frame the problem and metric before code.  
+2. Lock validation (time / group / stratified) before models.  
+3. Record honest baselines (median, persistence, simple linear).  
+4. EDA + leakage audit.  
+5. Features, then model family.  
+6. Tune late; freeze complexity before the reported score.  
+7. Error analysis + write-up in the project README.
+
+AI assists with code and research; framing, validation design, hypotheses, and post-mortems stay with Scott. Details: [`SCRATCHPAD.md`](./SCRATCHPAD.md).

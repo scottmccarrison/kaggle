@@ -1,0 +1,29 @@
+# env + local data
+.venv/
+venv/
+data/
+*.csv
+!**/sample_submission.csv
+
+# notebooks / python
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# model artifacts + secrets
+*.pkl
+*.joblib
+*.ubj
+*.bin
+submission.csv
+.shap/
+catboost_info/
+optuna.db
+
+# never commit credentials
+.kaggle/
+kaggle.json
+access_token
+.env

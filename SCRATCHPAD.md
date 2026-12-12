@@ -1,0 +1,46 @@
+# Scratchpad (repo index)
+
+Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.md`.** Do not put project-level plan/decisions here.
+
+**Last updated:** 2026-12-12
+
+---
+
+## Project scratchpads
+
+| Project | Folder | Scratchpad | Status |
+|---------|--------|------------|--------|
+| House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | In progress (paused for layout) |
+| Titanic | `titanic-machine-learning-from-disaster/` | [scratchpad.md](./titanic-machine-learning-from-disaster/scratchpad.md) | **submission.csv prepared (not submitted)** |
+| GreenGrid | `greengrid-energy-forecast/` | [scratchpad.md](./greengrid-energy-forecast/scratchpad.md) | Submitted (parked) |
+| Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | Planned |
+| Disaster Tweets | `disaster-tweets/` | [scratchpad.md](./disaster-tweets/scratchpad.md) | Planned |
+| Credit Card Fraud | `credit-card-fraud/` | [scratchpad.md](./credit-card-fraud/scratchpad.md) | Planned |
+| Pittsburgh propensity | `pittsburgh-housing-model/` | [scratchpad.md](./pittsburgh-housing-model/scratchpad.md) | Planned (deep dive) |
+
+---
+
+## Repo-level decisions
+
+| Date | Decision |
+|------|----------|
+| 2026-12-12 | Skill-building over leaderboard rank |
+| 2026-12-12 | **Projects are self-contained** — own README + scratchpad; no cross-project note mixing |
+| 2026-12-12 | Prepare `submission.csv` only; never auto-submit |
+| 2026-12-12 | Project venv `.venv/`; data under `data/<slug>/` |
+| 2026-12-12 | GreenGrid parked |
+| 2026-12-12 | AI policy: Scott owns framing, CV, hypotheses, post-mortems |
+
+---
+
+## Repo-level findings
+
+- Kaggle token: `~/.kaggle/access_token` (KGAT, 0600). Never print. Accept competition rules in a browser before download.
+- Run notebooks: `scripts/run_notebook.py`. Download: `scripts/download_competition.py <slug>`.
+- Copy-paste across project notebooks is how GreenGrid labels ended up in House Prices. Re-implement with intent.
+
+---
+
+## Session log
+
+- **2026-12-12** — Titanic complete through prepare-only submission (`logreg-eng`, thr=0.5, 0.823±0.025 group CV). Ablation: only Title load-bearing. Not submitted. Branch `feat/titanic-eda-baselines` uncommitted.
