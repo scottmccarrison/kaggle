@@ -1,102 +1,86 @@
 # House Prices: Advanced Regression
 
-**Status:** in progress (EDA / data prep). No model yet.  
+**Status:** clean pipeline complete (2026-12-12). XGBoost is current best. Not submitted.  
 **Kaggle:** https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques  
 **Local data:** `../data/house-prices-advanced-regression-techniques/`  
-**Metric:** RMSLE on `SalePrice` (train on `log1p(SalePrice)`, score in log space = RMSE of log preds)
+**Metric:** RMSLE on `SalePrice` (model `log1p(SalePrice)`)  
+**Notebook:** `house-prices.ipynb` (executed: `house-prices.executed.ipynb`)
 
 ---
 
 ## Problem
 
-Cross-sectional tabular regression. Ames, Iowa housing: 1,460 train rows, 1,459 test rows, 79 features. Predict `SalePrice`.
-
-This is the **first full tour project we finish honestly** — used to lock the validation / baseline / decision-log template for later competitions.
+Cross-sectional tabular regression. Ames housing: 1,460 train / 1,459 test, 79 features. Predict `SalePrice`.
 
 ---
 
-## Notebooks
+## What we cleaned up (this session)
 
-| File | State | Notes |
-|------|-------|-------|
-| `house-prices.ipynb` | EDA + missing-data pass | More substantive. Stops before CV/model. |
-| `house-prices-advanced-regression2.ipynb` | Parallel restart, EDA only | Teaching-style comments. Drops the imputation work. |
-
-**Decision needed:** keep `house-prices.ipynb` as the working notebook and archive/ignore `...2.ipynb` unless it is clearly better. Do not keep two competing pipelines.
-
----
-
-## Validation (write before modeling)
-
-Cross-sectional, independent rows, n=1460:
-
-- **Primary:** `KFold(n_splits=5, shuffle=True, random_state=42)` on `log1p(SalePrice)`.
-- Report mean ± std RMSLE across folds (not a single lucky split).
-- Optional holdout: last 15% of folds never used for tuning if we start hyperparameter search.
-- All imputation / encoding inside the fold (Pipeline). No fitting on train+test combined once target-aware steps exist.
-
-**Target handling:** `y = log1p(SalePrice)`. Predictions `expm1` and clip at 0. RMSLE = RMSE in log space.
+| Before | After |
+|--------|-------|
+| Two parallel notebooks (`house-prices.ipynb`, `...2.ipynb`) | **One** notebook; `...2.ipynb` deleted (orphan) |
+| Default `read_csv` ate literal `"None"` (864 rows) | `keep_default_na=False, na_values=['']` |
+| Mode-fill then `replace(mode,'None')` corrupted `MasVnrType` | Explicit structural NA maps |
+| `GarageYrBlt` median-filled for no-garage houses | `0` when `GarageType` is `None` |
+| GreenGrid labels (`kWh`, `household_id`) | Removed |
+| No model / no CV | KFold(5) baselines + XGBoost |
 
 ---
 
-## Baselines (before any GBM)
+## Validation
 
-| Baseline | Definition |
-|----------|------------|
-| Median | predict train-fold median `SalePrice` |
-| Mean | predict train-fold mean (sanity) |
-| Ridge / linear | simple numeric + one-hot, no tuning |
-
-XGBoost/LightGBM only after these are recorded.
+- **`KFold(5, shuffle=True, random_state=42)`** on `log1p(SalePrice)`.
+- Cross-sectional (no time axis, no shared entity). No ticket-style grouping required here.
+- Impute / one-hot **inside** each fold (Pipeline).
+- XGBoost early stopping on **inner 15%** of the training fold only (never the outer val fold).
 
 ---
 
-## Findings so far (must fix)
+## Baselines
 
-1. **`MasVnrType` corrupted (blocking).** Tier 3 fills 1,766 NaNs with mode (`BrkFace`), then `replace(mode, 'None')` relabels every brick-veneer house as `"None"`. Cell 12 admits the fix ("reload and redo") and stops.
-2. **Likely root cause:** pandas default NA parsing treats the literal string `"None"` as missing. Verify with `pd.read_csv(..., keep_default_na=False, na_values=[""])`. Use an explicit per-column NA map, not string-matching heuristics.
-3. **`GarageYrBlt` filled with median year** for 159 no-garage houses (invents garages). Prefer 0 / "No garage" per `data_description.txt`.
-4. **Copy-paste from GreenGrid:** axis labeled `log1p(kWh)`, comments mention `row_id` / `household_id` / `kwh`.
-5. **Preprocessing on train+test concat (2919 rows):** acceptable for unsupervised imputation only; becomes leakage once target encoding or CV-scoped scaling arrives. Move to `Pipeline`.
-6. **`MSSubClass` must be categorical** (string). Notebook 1 does this; notebook 2 leaves it numeric.
-
----
-
-## Decision log
-
-- 2026-12-12: Tour order is GreenGrid (done) → House Prices → Titanic → Digit → Tweets → Fraud → Pittsburgh propensity.
-- 2026-12-12: Finish House Prices before starting Titanic so the template is real.
-- 2026-12-12: Prefer one notebook, explicit NA maps, KFold + baseline table, then XGBoost.
-
----
-
-## Plan (this project)
-
-1. Rebuild missing-value handling with `keep_default_na=False` + explicit maps. Assert 0 NaNs and print category counts.
-2. Split back to train/test; `Pipeline` (imputer + encoder + model).
-3. Record median / mean / Ridge baselines under KFold on `log1p(SalePrice)`.
-4. XGBoost (+ LightGBM comparison only after baseline table exists).
-5. Error analysis: residuals vs `GrLivArea`, `OverallQual`, neighborhood, outlier rows (large GrLivArea).
-6. Fill **Results** table from `scripts/run_notebook.py` output. Update this README.
+| Model | Definition |
+|-------|------------|
+| Median dummy | predict train-fold median of `log1p(SalePrice)` |
+| Mean dummy | predict train-fold mean |
+| Ridge (α=10) | numeric + one-hot, scaled |
 
 ---
 
 ## Results
 
-| Model | CV RMSLE (mean ± std) | Notes |
-|-------|----------------------|-------|
-| Median baseline | TBD | |
-| Ridge | TBD | |
-| XGBoost | TBD | |
+From `scripts/run_notebook.py house-prices-advanced-regression/house-prices.ipynb` (2026-12-12). **RMSLE (lower is better).**
 
-*(TBD until we run locally — do not invent numbers.)*
+| Model | CV RMSLE (mean ± std) | Folds |
+|-------|----------------------|-------|
+| baseline median | 0.3997 ± 0.0240 | |
+| baseline mean | 0.3988 ± 0.0251 | |
+| ridge | 0.1445 ± 0.0377 | includes one hard fold (0.219) |
+| **xgboost** | **0.1299 ± 0.0189** | 0.132, 0.113, 0.163, 0.130, 0.111 |
+
+**Takeaways**
+1. Simple baselines are ~0.40 RMSLE. Any real model is a huge lift (log target + good features).
+2. **XGBoost beats Ridge** here (−0.015 RMSLE), opposite of Titanic: continuous target + 80 mixed features give trees more to work with.
+3. Ridge is still strong (0.145) and should stay as the interpretable check.
+4. Fold 3 is hard for both — likely outlier-ish houses (known `GrLivArea` tail). Worth a residual pass before we brag.
+
+---
+
+## Decision log
+
+- 2026-12-12: One notebook only. Orphan `house-prices-advanced-regression2.ipynb` deleted.
+- 2026-12-12: Parse with `keep_default_na=False` after confirming 864 literal `None` in `MasVnrType`.
+- 2026-12-12: Structural NA maps (none/zero) before Pipeline leftovers.
+- 2026-12-12: KFold 5 + seed 42; RMSLE = RMSE of log target.
+- 2026-12-12: XGBoost with fixed hyperparams + inner early stop; beats Ridge on this run.
 
 ---
 
 ## Next
 
-- [ ] Collapse to one notebook
-- [ ] Fix `MasVnrType` / `GarageYrBlt` / GreenGrid copy-paste
-- [ ] Baseline table
-- [ ] XGBoost + error analysis
-- [ ] Optional LightGBM / SHAP after the honest core is done
+- [x] Collapse to one notebook
+- [x] Fix `MasVnrType` / `GarageYrBlt` / copy-paste
+- [x] Baseline table
+- [x] XGBoost + basic residual peek
+- [ ] Domain features (TotalSF, house age, remodel age, quality ordinals) and re-compare under same KFold
+- [ ] Outlier policy for large `GrLivArea` (inspect, do not blindly drop)
+- [ ] Prepare `submission.csv` when model is final (prepare only)

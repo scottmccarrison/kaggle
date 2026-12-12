@@ -10,7 +10,7 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 
 | Project | Folder | Scratchpad | Status |
 |---------|--------|------------|--------|
-| House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | In progress (paused for layout) |
+| House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | **Clean pipeline done (XGB 0.130 RMSLE)** |
 | Titanic | `titanic-machine-learning-from-disaster/` | [scratchpad.md](./titanic-machine-learning-from-disaster/scratchpad.md) | **Submitted — public 0.77272** |
 | GreenGrid | `greengrid-energy-forecast/` | [scratchpad.md](./greengrid-energy-forecast/scratchpad.md) | Submitted (parked) |
 | Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | Planned |
@@ -43,4 +43,4 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 
 ## Session log
 
-- **2026-12-12** — Titanic complete through prepare-only submission (`logreg-eng`, thr=0.5, 0.823±0.025 group CV). Ablation: only Title load-bearing. Not submitted. Branch `feat/titanic-eda-baselines` uncommitted.
+- **2026-12-12** — Titanic submitted (public 0.77272). House Prices orphan notebook deleted; clean pipeline rebuilt (careful NA parse). XGB RMSLE 0.130 vs Ridge 0.145. Branch `feat/house-prices-cleanup`. GreenGrid stays parked.
