@@ -11,7 +11,7 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 | Project | Folder | Scratchpad | Status |
 |---------|--------|------------|--------|
 | House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | In progress (paused for layout) |
-| Titanic | `titanic-machine-learning-from-disaster/` | [scratchpad.md](./titanic-machine-learning-from-disaster/scratchpad.md) | **submission.csv prepared (not submitted)** |
+| Titanic | `titanic-machine-learning-from-disaster/` | [scratchpad.md](./titanic-machine-learning-from-disaster/scratchpad.md) | **Submitted — public 0.77272** |
 | GreenGrid | `greengrid-energy-forecast/` | [scratchpad.md](./greengrid-energy-forecast/scratchpad.md) | Submitted (parked) |
 | Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | Planned |
 | Disaster Tweets | `disaster-tweets/` | [scratchpad.md](./disaster-tweets/scratchpad.md) | Planned |

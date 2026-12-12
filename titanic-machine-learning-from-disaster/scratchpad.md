@@ -5,22 +5,21 @@ Project-local working memory. Plan, decisions, blockers, findings, session log f
 **Project folder:** `kaggle/titanic-machine-learning-from-disaster/`  
 **Kaggle:** https://www.kaggle.com/competitions/titanic  
 **Local data:** `kaggle/data/titanic/`  
-**Last updated:** 2026-12-12 (submission prepared, not submitted)
+**Last updated:** 2026-12-12 (submitted)
 
 ---
 
 ## Status
 
-**`submission.csv` ready.** Model: `logreg-eng` fit on all 891 train rows, thr=0.5. **Not submitted to Kaggle.**
+**Submitted to Kaggle.** ref `59776091`, **public score 0.77272** (prior attempt on this account: 0.75837). Model: `logreg-eng`, thr=0.5. Branch `feat/titanic-eda-baselines` commit `c80829e` (local only, not pushed).
 
 ---
 
 ## Plan
 
-1. ~~Pipeline / baselines / features / XGB / ablation / threshold~~ done.
-2. ~~Prepare `submission.csv`~~ done (`titanic-submission.ipynb`).
-3. Submit only if Scott explicitly says submit Titanic.
-4. Optional later: nested threshold, extra features.
+1. ~~Pipeline / baselines / features / XGB / ablation / threshold / nested t~~ done.
+2. ~~Prepare + submit `submission.csv`~~ done (2026-12-12).
+3. Optional later: nested threshold (tested, no gain), extra features.
 
 ---
 
@@ -77,3 +76,4 @@ Project-local working memory. Plan, decisions, blockers, findings, session log f
 - **2026-12-12** — Ablation + threshold. Title load-bearing; ship 0.5.
 - **2026-12-12** — Prepared `submission.csv` via `titanic-submission.ipynb`. Not submitted.
 - **2026-12-12** — Nested threshold vs 0.5: no gain (paired Δ −0.002 ± 0.010). Confirmed ship 0.5.
+- **2026-12-12** — Committed `c80829e` on `feat/titanic-eda-baselines`. Submitted (ref 59776091). Public LB **0.77272** vs CV 0.823 (LB noise / distribution; CV is the learning metric). Beat old 0.75837.

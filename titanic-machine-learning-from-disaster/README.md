@@ -1,11 +1,11 @@
 # Titanic: Machine Learning from Disaster
 
-**Status:** `submission.csv` **prepared** (2026-12-12), **not submitted**.  
+**Status:** **Submitted** 2026-12-12 (ref `59776091`, public score **0.77272**).  
 **Kaggle:** https://www.kaggle.com/competitions/titanic  
 **Local data:** `../data/titanic/`  
 **Metric:** Accuracy (also ROC-AUC)  
-**Notebooks:** `titanic.ipynb` (pipeline), `titanic-ablation-threshold.ipynb`, `titanic-submission.ipynb`  
-**Submission:** `submission.csv` (418 rows, `PassengerId,Survived`)
+**Notebooks:** `titanic.ipynb` (pipeline), `titanic-ablation-threshold.ipynb`, `titanic-nested-threshold.ipynb`, `titanic-submission.ipynb`  
+**Submission:** `submission.csv` (418 rows) — `logreg-eng`, thr=0.5
 
 ---
 
