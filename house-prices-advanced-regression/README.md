@@ -1,10 +1,10 @@
 # House Prices: Advanced Regression
 
-**Status:** clean pipeline complete (2026-12-12). XGBoost is current best. Not submitted.  
+**Status:** domain features compared (2026-12-12). Best: **XGBoost + domain, RMSLE 0.127**. Not submitted.  
 **Kaggle:** https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques  
 **Local data:** `../data/house-prices-advanced-regression-techniques/`  
 **Metric:** RMSLE on `SalePrice` (model `log1p(SalePrice)`)  
-**Notebook:** `house-prices.ipynb` (executed: `house-prices.executed.ipynb`)
+**Notebooks:** `house-prices.ipynb`, `house-prices-domain-features.ipynb`
 
 ---
 
@@ -65,6 +65,26 @@ From `scripts/run_notebook.py house-prices-advanced-regression/house-prices.ipyn
 
 ---
 
+## Domain features (set B vs current set A)
+
+From `house-prices-domain-features.ipynb` (same KFold 5, seed 42).  
+Set B adds: `TotalSF`, `TotalBath`, `TotalPorchSF`, `HouseAge`, `RemodAge`, `WasRemodeled`, `HasGarage/Bsmt/Fireplace/Pool`, and quality **ordinals** (`ExterQual_ord`, …). Raw quality cats dropped in B (replaced by ordinals).
+
+| Model | Set A (current) | Set B (+domain) | B − A (paired folds) |
+|-------|-----------------|-----------------|----------------------|
+| Ridge | 0.1454 ± 0.0379 | 0.1427 ± 0.0370 | **−0.0027** (4/5 folds better) |
+| XGBoost | 0.1285 ± 0.0192 | **0.1271 ± 0.0170** | **−0.0014** (3/5 better) |
+
+**Univariate corr with log(price):** TotalSF +0.78, OverallQual +0.82, TotalBath +0.67, ExterQual_ord +0.68, HouseAge −0.59.
+
+**Takeaways**
+1. Domain features **help a little**, more for **Ridge** (trees already squeeze interactions from the raw table).
+2. Paired deltas are small (~0.001–0.003 RMSLE). Clearer story: *quality/size/age matter*; the extra columns are not a second revolution.
+3. **Carry-forward model: XGBoost + domain features (B), RMSLE ~0.127.**
+4. Next lever is not more flag columns — it is **outliers / residual structure** (`GrLivArea` tail) and maybe target-aware features done carefully.
+
+---
+
 ## Decision log
 
 - 2026-12-12: One notebook only. Orphan `house-prices-advanced-regression2.ipynb` deleted.
@@ -72,6 +92,7 @@ From `scripts/run_notebook.py house-prices-advanced-regression/house-prices.ipyn
 - 2026-12-12: Structural NA maps (none/zero) before Pipeline leftovers.
 - 2026-12-12: KFold 5 + seed 42; RMSLE = RMSE of log target.
 - 2026-12-12: XGBoost with fixed hyperparams + inner early stop; beats Ridge on this run.
+- 2026-12-12: Domain feature set B (size/age/baths/quality ordinals). Helps Ridge more than XGB; **XGB-B** is the model of record (0.127).
 
 ---
 
@@ -81,6 +102,6 @@ From `scripts/run_notebook.py house-prices-advanced-regression/house-prices.ipyn
 - [x] Fix `MasVnrType` / `GarageYrBlt` / copy-paste
 - [x] Baseline table
 - [x] XGBoost + basic residual peek
-- [ ] Domain features (TotalSF, house age, remodel age, quality ordinals) and re-compare under same KFold
+- [x] Domain features (TotalSF, age, remodel, baths, quality ordinals) and re-compare
 - [ ] Outlier policy for large `GrLivArea` (inspect, do not blindly drop)
 - [ ] Prepare `submission.csv` when model is final (prepare only)

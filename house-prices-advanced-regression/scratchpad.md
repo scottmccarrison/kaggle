@@ -5,23 +5,22 @@ Project-local working memory. Plan, decisions, blockers, findings, session log f
 **Project folder:** `kaggle/house-prices-advanced-regression/`  
 **Kaggle:** https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques  
 **Local data:** `kaggle/data/house-prices-advanced-regression-techniques/`  
-**Last updated:** 2026-12-12 (clean pipeline)
+**Last updated:** 2026-12-12 (domain features)
 
 ---
 
 ## Status
 
-**Clean pipeline done.** `house-prices.ipynb` runs end-to-end. Best CV: **XGBoost RMSLE 0.1299 ± 0.0189** (Ridge 0.1445). Not submitted.
+**Domain features compared.** Model of record: **XGBoost set B (RMSLE 0.1271 ± 0.0170)**. Ridge B 0.1427. Not submitted.
 
 ---
 
 ## Plan
 
-1. ~~Delete orphan `house-prices-advanced-regression2.ipynb`~~ done.
-2. ~~Rebuild notebook: careful CSV parse, structural NA, KFold, baselines, XGBoost~~ done.
-3. Domain features (TotalSF, age, quality ordinals) + re-compare Ridge vs XGB.
-4. Residual / outlier review (GrLivArea tail).
-5. Prepare `submission.csv` when final (prepare-only).
+1. ~~Orphan delete + clean pipeline + baselines + XGB~~ done.
+2. ~~Domain features + Ridge vs XGB re-compare~~ done.
+3. Outlier / residual pass (`GrLivArea` tail).
+4. Prepare `submission.csv` when final (prepare-only).
 
 ---
 
@@ -43,18 +42,31 @@ Project-local working memory. Plan, decisions, blockers, findings, session log f
 
 ---
 
+## Hypotheses for domain features (status)
+
+| Hypothesis | Result |
+|------------|--------|
+| `TotalSF` beats split SF | Corr +0.78 with log price; small CV gain in B |
+| `HouseAge` / `RemodAge` matter | Corr −0.59 / −0.57; helps Ridge slightly |
+| `TotalBath` better than split baths | Corr +0.67; in B |
+| Quality **ordinals** > one-hot | Exter/KitchenQual_ord corr +0.67–0.68; Ridge B improves more than XGB B |
+| Presence flags (garage/pool/…) | Included in B; not isolated |
+
+**Paired B−A:** ridge −0.0027 (4/5 folds), xgb −0.0014 (3/5). Modest, real-ish for Ridge, near-noise for XGB.
+
+---
+
 ## Findings
 
-- **Confirmed parse bug:** `keep_default_na=False` shows **864 literal `None`** in `MasVnrType` plus 8 `"NA"`. Default pandas made 872 NaN and the old notebook corrupted real `BrkFace` rows.
-- Train 1460×81, test 1459×80. `SalePrice` skew 1.88 → log1p skew 0.12.
-- CV RMSLE: median 0.400, mean 0.399, **ridge 0.145**, **xgboost 0.130**.
-- XGB best_iteration per fold ~264–366 (early stopping works).
-- Ridge had a rough fold (0.219) vs XGB more stable (std 0.019 vs 0.038).
-- Contrasts with Titanic: there, logistic beat XGB; here trees win. Target type + feature mix matter.
+- **Confirmed parse bug:** `keep_default_na=False` shows **864 literal `None`** in `MasVnrType`.
+- Train 1460×81. SalePrice skew 1.88 → log 0.12.
+- CV: median 0.40, ridge A 0.145, xgb A 0.128, **xgb B 0.127**, ridge B 0.143.
+- Domain features: more help for linear model; trees already extract similar structure.
+- Titanic vs House Prices: model family ranking **flips** with problem type. Keep comparing, not assuming.
 
 ---
 
 ## Session log
 
-- **2026-12-12** — Pre-session review found `MasVnrType` corruption and two notebooks. Parked while Titanic ran.
-- **2026-12-12** — After Titanic submit: deleted orphan `...2.ipynb`, rebuilt `house-prices.ipynb`, ran CV. XGB 0.130 RMSLE. README rewritten with real numbers. Branch `feat/house-prices-cleanup`.
+- **2026-12-12** — Pre-session review; Titanic first; then House Prices orphan delete + clean pipeline (XGB 0.130).
+- **2026-12-12** — Domain features (`house-prices-domain-features.ipynb`). XGB-B 0.1271 best. README updated.
