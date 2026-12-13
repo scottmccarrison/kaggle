@@ -1,10 +1,11 @@
 # House Prices: Advanced Regression
 
-**Status:** domain features compared (2026-12-12). Best: **XGBoost + domain, RMSLE 0.127**. Not submitted.  
+**Status:** `submission.csv` **prepared** (2026-12-12), **not submitted**.  
 **Kaggle:** https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques  
 **Local data:** `../data/house-prices-advanced-regression-techniques/`  
 **Metric:** RMSLE on `SalePrice` (model `log1p(SalePrice)`)  
-**Notebooks:** `house-prices.ipynb`, `house-prices-domain-features.ipynb`
+**Notebooks:** `house-prices.ipynb`, `house-prices-domain-features.ipynb`, `house-prices-outliers-residuals.ipynb`, `house-prices-submission.ipynb`  
+**Submission:** `submission.csv` — **Ridge**, domain features, train drop `GrLivArea>4000`, CV RMSLE **0.114 ± 0.006**
 
 ---
 
@@ -85,6 +86,43 @@ Set B adds: `TotalSF`, `TotalBath`, `TotalPorchSF`, `HouseAge`, `RemodAge`, `Was
 
 ---
 
+## Outliers + residuals
+
+From `house-prices-outliers-residuals.ipynb`.
+
+**OOF XGB worst rows:** two of the largest houses ever sold for **cheap** (`Id` 524, 1299: `GrLivArea` 4676/5642, `OverallQual` 10, price ~$160–185k, `SaleCondition` **Partial**). Model predicted them like mansions; they are partial/abnormal sales.
+
+| Train rows | Count |
+|------------|-------|
+| `GrLivArea > 4000` | **4** (Ids 524, 692, 1183, 1299) |
+| Kept after policy | 1456 |
+
+We **do not** drop rows because residual is large (that would peek). We use the published size rule only.
+
+### Policy comparison (KFold 5, seed 42, domain features)
+
+| Policy | Ridge | XGBoost |
+|--------|-------|---------|
+| All 1460 rows | 0.1427 ± 0.0370 | 0.1271 ± 0.0170 |
+| **Drop GrLivArea>4000** | **0.1142 ± 0.0063** | 0.1225 ± 0.0109 |
+
+**Takeaways**
+1. Four cheap mega-houses wreck **Ridge** (std collapses 0.037 → 0.006 when dropped).
+2. After the policy, **Ridge beats XGBoost** (−0.008 RMSLE). Opposite of the all-rows ranking.
+3. **Ship Ridge + domain + drop rule.** CV 0.114 ± 0.006.
+4. Test still gets predictions for every row (including any large homes); only **train** was filtered.
+
+---
+
+## Submission (prepared, not submitted)
+
+`house-prices-submission.ipynb` → `submission.csv` (1459 rows, `Id,SalePrice`).  
+Schema matches `sample_submission.csv`. Mean predicted price ~$179k.
+
+**Parse fix:** `na_values=['', 'NA']` so literal `NA` in numeric columns is missing (test had `NA` strings in `LotFrontage`, `Bsmt*SF`, etc. — first notebooks never transformed test).
+
+---
+
 ## Decision log
 
 - 2026-12-12: One notebook only. Orphan `house-prices-advanced-regression2.ipynb` deleted.
@@ -92,7 +130,9 @@ Set B adds: `TotalSF`, `TotalBath`, `TotalPorchSF`, `HouseAge`, `RemodAge`, `Was
 - 2026-12-12: Structural NA maps (none/zero) before Pipeline leftovers.
 - 2026-12-12: KFold 5 + seed 42; RMSLE = RMSE of log target.
 - 2026-12-12: XGBoost with fixed hyperparams + inner early stop; beats Ridge on this run.
-- 2026-12-12: Domain feature set B (size/age/baths/quality ordinals). Helps Ridge more than XGB; **XGB-B** is the model of record (0.127).
+- 2026-12-12: Domain feature set B. **XGB-B** 0.127 before outlier policy.
+- 2026-12-12: Outlier policy `GrLivArea>4000` drop (4 train rows). **Ridge-B wins** (0.114 ± 0.006) vs XGB-B (0.123).
+- 2026-12-12: Submission prepared from that Ridge. Not submitted. `na_values=['', 'NA']` fix.
 
 ---
 
@@ -102,6 +142,7 @@ Set B adds: `TotalSF`, `TotalBath`, `TotalPorchSF`, `HouseAge`, `RemodAge`, `Was
 - [x] Fix `MasVnrType` / `GarageYrBlt` / copy-paste
 - [x] Baseline table
 - [x] XGBoost + basic residual peek
-- [x] Domain features (TotalSF, age, remodel, baths, quality ordinals) and re-compare
-- [ ] Outlier policy for large `GrLivArea` (inspect, do not blindly drop)
-- [ ] Prepare `submission.csv` when model is final (prepare only)
+- [x] Domain features and re-compare
+- [x] Outlier policy for large `GrLivArea` (inspect, then drop train>4000 only)
+- [x] Prepare `submission.csv` (prepare only)
+- [ ] Submit only with explicit go-ahead naming House Prices

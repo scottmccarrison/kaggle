@@ -10,7 +10,7 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 
 | Project | Folder | Scratchpad | Status |
 |---------|--------|------------|--------|
-| House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | **Clean pipeline done (XGB 0.130 RMSLE)** |
+| House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | **submission.csv prepared (Ridge 0.114)** |
 | Titanic | `titanic-machine-learning-from-disaster/` | [scratchpad.md](./titanic-machine-learning-from-disaster/scratchpad.md) | **Submitted — public 0.77272** |
 | GreenGrid | `greengrid-energy-forecast/` | [scratchpad.md](./greengrid-energy-forecast/scratchpad.md) | Submitted (parked) |
 | Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | Planned |
@@ -43,4 +43,4 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 
 ## Session log
 
-- **2026-12-12** — Titanic submitted (public 0.77272). House Prices orphan notebook deleted; clean pipeline rebuilt (careful NA parse). XGB RMSLE 0.130 vs Ridge 0.145. Branch `feat/house-prices-cleanup`. GreenGrid stays parked.
+- **2026-12-12** — House Prices outliers: drop train GrLivArea>4000; Ridge-B 0.114 beats XGB-B 0.123. `submission.csv` prepared (not submitted). Branch `feat/house-prices-cleanup`.
