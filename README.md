@@ -17,8 +17,8 @@ Background: Data engineer at an electric utility in Pittsburgh, PA. MS in Data S
 | GreenGrid energy forecast | [`greengrid-energy-forecast/`](./greengrid-energy-forecast/) | Submitted (parked) | (earlier) |
 | Titanic | [`titanic-machine-learning-from-disaster/`](./titanic-machine-learning-from-disaster/) | **Submitted** | **0.77272** acc |
 | House Prices | [`house-prices-advanced-regression/`](./house-prices-advanced-regression/) | **Submitted** | **0.13497** RMSLE |
-| Digit Recognizer | [`digit-recognizer/`](./digit-recognizer/) | Planned | — |
-| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | Planned | — |
+| Digit Recognizer | [`digit-recognizer/`](./digit-recognizer/) | **Submitted** | **0.98710** acc |
+| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | **Active** | — |
 | Credit Card Fraud | [`credit-card-fraud/`](./credit-card-fraud/) | Planned | — |
 | Pittsburgh home-sale propensity | [`pittsburgh-housing-model/`](./pittsburgh-housing-model/) | Planned (deep dive) | — |
 
@@ -42,6 +42,14 @@ Cross-sectional regression on Ames (`SalePrice`, RMSLE). Careful NA parse (`"Non
 
 **Submitted** ref `59781754` — public RMSLE **0.13497** (CV ~0.114).
 
+### [Digit Recognizer](./digit-recognizer/)
+
+https://www.kaggle.com/competitions/digit-recognizer
+
+Multiclass digits (0–9). Phase 1 ladder + error analysis + fair Phase 3 (full k-NN, fixed RBF SVM). **TinyCNN** wins (CV 0.9865). Light lift on public board.
+
+**Submitted** ref `59823530` — public accuracy **0.98710**.
+
 ### [GreenGrid: Household Energy Consumption Forecasting](./greengrid-energy-forecast/)
 
 https://www.kaggle.com/competitions/green-grid-forecasting-daily-household-energy-consumption
@@ -54,7 +62,6 @@ Panel-style energy forecast (XGBoost + SHAP). **Submitted earlier; parked.** Met
 
 | Project | Problem type | Key new skills |
 |---------|--------------|----------------|
-| [Digit Recognizer](./digit-recognizer/) | Multiclass / images | CNN/MLP, softmax, categorical cross-entropy |
 | [Disaster Tweets](./disaster-tweets/) | Binary text | TF-IDF, embeddings, unstructured data |
 | [Credit Card Fraud](./credit-card-fraud/) | Imbalanced binary | PR-AUC, SMOTE inside CV, threshold tradeoffs |
 
@@ -75,8 +82,8 @@ Predict which Allegheny County properties are most likely to list in the next ~6
 | GreenGrid | Tabular, temporal | Panel forecasting | kWh | Temporal split; park honestly |
 | Titanic | Tabular | Binary classification | Survived | Grouped CV; features > model family |
 | House Prices | Tabular, cross-sectional | Regression | SalePrice | Parse + outlier policy flip model ranking |
-| Digit Recognizer | Image grid | Multiclass | Digit 0–9 | (planned) |
-| Disaster Tweets | Text | Binary | Disaster 0/1 | (planned) |
+| Digit Recognizer | Image grid | Multiclass | Digit 0–9 | Conv vs k-NN/SVM; public 0.987 |
+| Disaster Tweets | Text | Binary | Disaster 0/1 | Active next |
 | Credit Card Fraud | Tabular, imbalance | Rare-event binary | Fraud 0/1 | (planned) |
 | Pittsburgh propensity | Public admin + spatial | Rare-event binary | List-likely score | (planned) |
 
