@@ -13,7 +13,7 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 | House Prices | `house-prices-advanced-regression/` | [scratchpad.md](./house-prices-advanced-regression/scratchpad.md) | **Submitted — public 0.13497** |
 | Titanic | `titanic-machine-learning-from-disaster/` | [scratchpad.md](./titanic-machine-learning-from-disaster/scratchpad.md) | **Submitted — public 0.77272** |
 | GreenGrid | `greengrid-energy-forecast/` | [scratchpad.md](./greengrid-energy-forecast/scratchpad.md) | Submitted (parked) |
-| Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | Planned |
+| Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | **Submitted — public 0.98710** |
 | Disaster Tweets | `disaster-tweets/` | [scratchpad.md](./disaster-tweets/scratchpad.md) | Planned |
 | Credit Card Fraud | `credit-card-fraud/` | [scratchpad.md](./credit-card-fraud/scratchpad.md) | Planned |
 | Pittsburgh propensity | `pittsburgh-housing-model/` | [scratchpad.md](./pittsburgh-housing-model/scratchpad.md) | Planned (deep dive) |
