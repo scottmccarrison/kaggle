@@ -1,11 +1,11 @@
 # House Prices: Advanced Regression
 
-**Status:** `submission.csv` **prepared** (2026-12-12), **not submitted**.  
+**Status:** **Submitted** 2026-12-12 (ref `59781754`, public RMSLE **0.13497**). Prior account attempt: 0.15622.  
 **Kaggle:** https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques  
 **Local data:** `../data/house-prices-advanced-regression-techniques/`  
 **Metric:** RMSLE on `SalePrice` (model `log1p(SalePrice)`)  
 **Notebooks:** `house-prices.ipynb`, `house-prices-domain-features.ipynb`, `house-prices-outliers-residuals.ipynb`, `house-prices-submission.ipynb`  
-**Submission:** `submission.csv` — **Ridge**, domain features, train drop `GrLivArea>4000`, CV RMSLE **0.114 ± 0.006**
+**Submission:** `submission.csv` — Ridge + domain features + train drop `GrLivArea>4000` (CV 0.114 ± 0.006)
 
 ---
 
@@ -121,6 +121,8 @@ Schema matches `sample_submission.csv`. Mean predicted price ~$179k.
 
 **Parse fix:** `na_values=['', 'NA']` so literal `NA` in numeric columns is missing (test had `NA` strings in `LotFrontage`, `Bsmt*SF`, etc. — first notebooks never transformed test).
 
+**Kaggle result (2026-12-12):** ref `59781754`, **public RMSLE 0.13497** (CV 0.114; prior attempt 0.15622). CV is the learning metric; public board is a sanity check.
+
 ---
 
 ## Decision log
@@ -145,4 +147,6 @@ Schema matches `sample_submission.csv`. Mean predicted price ~$179k.
 - [x] Domain features and re-compare
 - [x] Outlier policy for large `GrLivArea` (inspect, then drop train>4000 only)
 - [x] Prepare `submission.csv` (prepare only)
-- [ ] Submit only with explicit go-ahead naming House Prices
+- [x] Submit (ref `59781754`, public **0.13497**)
+- [ ] Optional: drop-one ablation on domain features
+- [ ] Optional: push / PR `feat/house-prices-cleanup`
