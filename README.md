@@ -12,52 +12,48 @@ Background: Data engineer at an electric utility in Pittsburgh, PA. MS in Data S
 
 ## Status
 
-| Project | Folder | Status |
-|---------|--------|--------|
-| GreenGrid energy forecast | [`greengrid-energy-forecast/`](./greengrid-energy-forecast/) | Submitted (parked) |
-| House Prices | [`house-prices-advanced-regression/`](./house-prices-advanced-regression/) | **In progress** |
-| Titanic | [`titanic-machine-learning-from-disaster/`](./titanic-machine-learning-from-disaster/) | **Active next** |
-| Digit Recognizer | [`digit-recognizer/`](./digit-recognizer/) | Planned |
-| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | Planned |
-| Credit Card Fraud | [`credit-card-fraud/`](./credit-card-fraud/) | Planned |
-| Pittsburgh home-sale propensity | [`pittsburgh-housing-model/`](./pittsburgh-housing-model/) | Planned (deep dive) |
+| Project | Folder | Status | Public score |
+|---------|--------|--------|----------------|
+| GreenGrid energy forecast | [`greengrid-energy-forecast/`](./greengrid-energy-forecast/) | Submitted (parked) | (earlier) |
+| Titanic | [`titanic-machine-learning-from-disaster/`](./titanic-machine-learning-from-disaster/) | **Submitted** | **0.77272** acc |
+| House Prices | [`house-prices-advanced-regression/`](./house-prices-advanced-regression/) | **Submitted** | **0.13497** RMSLE |
+| Digit Recognizer | [`digit-recognizer/`](./digit-recognizer/) | Planned | — |
+| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | Planned | — |
+| Credit Card Fraud | [`credit-card-fraud/`](./credit-card-fraud/) | Planned | — |
+| Pittsburgh home-sale propensity | [`pittsburgh-housing-model/`](./pittsburgh-housing-model/) | Planned (deep dive) | — |
 
 ---
 
 ## Completed
 
-### [GreenGrid: Household Energy Consumption Forecasting](./greengrid-energy-forecast/)
+### [Titanic: Machine Learning from Disaster](./titanic-machine-learning-from-disaster/)
 
-https://www.kaggle.com/competitions/green-grid-forecasting-daily-household-energy-consumption
+https://www.kaggle.com/competitions/titanic
 
-Predicting daily household electricity consumption for 1,500 households over a 14-day window using XGBoost and SHAP.  
-**Submitted** — parked; known methodology caveats documented in the project README.
+Binary classification (`Survived`). Repeated **Ticket-grouped** CV (5×5). Engineered features (`Title` load-bearing); logistic beat XGBoost on this n. Threshold **0.5** (nested threshold test: no gain).
 
-`XGBoost` `SHAP` `Time Series` `Panel Data` `Feature Engineering`
-
----
-
-## In progress
+**Submitted** ref `59776091` — public accuracy **0.77272** (CV ~0.823).
 
 ### [House Prices: Advanced Regression](./house-prices-advanced-regression/)
 
 https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques
 
-Cross-sectional tabular regression on the Ames, Iowa housing dataset (79 features, 1,460 rows). Predicting `SalePrice` with RMSLE.
+Cross-sectional regression on Ames (`SalePrice`, RMSLE). Careful NA parse (`"None"` / `"NA"`), domain features, train-only `GrLivArea>4000` drop. **Ridge beat XGBoost** after that policy (CV 0.114 vs 0.123).
 
-**Current:** EDA / missing-data prep. Blocking data bug in `MasVnrType` imputation. No model yet. Full state and plan in the [project README](./house-prices-advanced-regression/README.md).
+**Submitted** ref `59781754` — public RMSLE **0.13497** (CV ~0.114).
 
-`XGBoost` `LightGBM` `SHAP` `Cross-Sectional Regression` `Categorical Encoding`
+### [GreenGrid: Household Energy Consumption Forecasting](./greengrid-energy-forecast/)
+
+https://www.kaggle.com/competitions/green-grid-forecasting-daily-household-energy-consumption
+
+Panel-style energy forecast (XGBoost + SHAP). **Submitted earlier; parked.** Methodology caveats documented in the project README.
 
 ---
 
 ## Planned — problem-type tour
 
-Baseline competency across major ML problem types before going deep on any one. Each project adds one skill dimension.
-
 | Project | Problem type | Key new skills |
 |---------|--------------|----------------|
-| [Titanic](./titanic-machine-learning-from-disaster/) | Binary classification | Precision/recall/F1/ROC-AUC, `predict_proba`, thresholds |
 | [Digit Recognizer](./digit-recognizer/) | Multiclass / images | CNN/MLP, softmax, categorical cross-entropy |
 | [Disaster Tweets](./disaster-tweets/) | Binary text | TF-IDF, embeddings, unstructured data |
 | [Credit Card Fraud](./credit-card-fraud/) | Imbalanced binary | PR-AUC, SMOTE inside CV, threshold tradeoffs |
@@ -68,21 +64,21 @@ Baseline competency across major ML problem types before going deep on any one. 
 
 ### [Pittsburgh Home Sale Propensity Model](./pittsburgh-housing-model/)
 
-Predict which Allegheny County properties are most likely to list for sale in the next ~6 months using WPRDC assessment and sales records. Combines tour skills (classification, imbalance, real-estate tabular) with real data acquisition, ownership histories, and spatial features. Optional deployment track: FastAPI, Docker, AWS, MLflow.
+Predict which Allegheny County properties are most likely to list in the next ~6 months (WPRDC data). Combines tour skills with real data acquisition, ownership histories, and spatial features. Optional deployment track: FastAPI, Docker, AWS, MLflow.
 
 ---
 
 ## Problem-type coverage matrix
 
-| Project | Data type | Problem type | Output | Key new skill |
-|---------|-----------|--------------|--------|---------------|
-| GreenGrid | Tabular, temporal | Panel forecasting | Continuous kWh | Temporal validation |
-| House Prices | Tabular, cross-sectional | Regression | SalePrice | RMSLE + encoding |
-| Titanic | Tabular | Binary classification | Survived 0/1 | Classification metrics |
-| Digit Recognizer | Image grid | Multiclass | Digit 0–9 | CNN / deep learning |
-| Disaster Tweets | Text | Binary classification | Disaster 0/1 | NLP pipeline |
-| Credit Card Fraud | Tabular, extreme imbalance | Anomaly / binary | Fraud 0/1 | PR-AUC, resampling |
-| Pittsburgh propensity | Public admin + spatial | Rare-event binary | List-likely score | Real data joins |
+| Project | Data type | Problem type | Output | Key lesson |
+|---------|-----------|--------------|--------|------------|
+| GreenGrid | Tabular, temporal | Panel forecasting | kWh | Temporal split; park honestly |
+| Titanic | Tabular | Binary classification | Survived | Grouped CV; features > model family |
+| House Prices | Tabular, cross-sectional | Regression | SalePrice | Parse + outlier policy flip model ranking |
+| Digit Recognizer | Image grid | Multiclass | Digit 0–9 | (planned) |
+| Disaster Tweets | Text | Binary | Disaster 0/1 | (planned) |
+| Credit Card Fraud | Tabular, imbalance | Rare-event binary | Fraud 0/1 | (planned) |
+| Pittsburgh propensity | Public admin + spatial | Rare-event binary | List-likely score | (planned) |
 
 ---
 
@@ -91,9 +87,10 @@ Predict which Allegheny County properties are most likely to list for sale in th
 1. Frame the problem and metric before code.  
 2. Lock validation (time / group / stratified) before models.  
 3. Record honest baselines (median, persistence, simple linear).  
-4. EDA + leakage audit.  
-5. Features, then model family.  
+4. EDA + leakage audit + **careful CSV parse**.  
+5. Features, then model family; ablate when claiming what matters.  
 6. Tune late; freeze complexity before the reported score.  
-7. Error analysis + write-up in the project README.
+7. Error analysis + write-up in the project README.  
+8. Prepare `submission.csv` only; submit on explicit request.
 
 AI assists with code and research; framing, validation design, hypotheses, and post-mortems stay with Scott. Details: [`SCRATCHPAD.md`](./SCRATCHPAD.md).
