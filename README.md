@@ -18,7 +18,7 @@ Background: Data engineer at an electric utility in Pittsburgh, PA. MS in Data S
 | Titanic | [`titanic-machine-learning-from-disaster/`](./titanic-machine-learning-from-disaster/) | **Submitted** | **0.77272** acc |
 | House Prices | [`house-prices-advanced-regression/`](./house-prices-advanced-regression/) | **Submitted** | **0.13497** RMSLE |
 | Digit Recognizer | [`digit-recognizer/`](./digit-recognizer/) | **Submitted** | **0.98710** acc |
-| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | **Active** | — |
+| Disaster Tweets | [`disaster-tweets/`](./disaster-tweets/) | **Submitted** | **0.80263** F1 |
 | Credit Card Fraud | [`credit-card-fraud/`](./credit-card-fraud/) | Planned | — |
 | Pittsburgh home-sale propensity | [`pittsburgh-housing-model/`](./pittsburgh-housing-model/) | Planned (deep dive) | — |
 
@@ -83,7 +83,7 @@ Predict which Allegheny County properties are most likely to list in the next ~6
 | Titanic | Tabular | Binary classification | Survived | Grouped CV; features > model family |
 | House Prices | Tabular, cross-sectional | Regression | SalePrice | Parse + outlier policy flip model ranking |
 | Digit Recognizer | Image grid | Multiclass | Digit 0–9 | Conv vs k-NN/SVM; public 0.987 |
-| Disaster Tweets | Text | Binary | Disaster 0/1 | Active next |
+| Disaster Tweets | Text | Binary | Disaster 0/1 | Chars > bigrams; public F1 0.803 |
 | Credit Card Fraud | Tabular, imbalance | Rare-event binary | Fraud 0/1 | (planned) |
 | Pittsburgh propensity | Public admin + spatial | Rare-event binary | List-likely score | (planned) |
 
