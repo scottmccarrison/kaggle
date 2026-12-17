@@ -15,7 +15,7 @@ Cross-project map only. **Each project keeps its own `scratchpad.md` + `README.m
 | GreenGrid | `greengrid-energy-forecast/` | [scratchpad.md](./greengrid-energy-forecast/scratchpad.md) | Submitted (parked) |
 | Digit Recognizer | `digit-recognizer/` | [scratchpad.md](./digit-recognizer/scratchpad.md) | **Submitted — public 0.98710** |
 | Disaster Tweets | `disaster-tweets/` | [scratchpad.md](./disaster-tweets/scratchpad.md) | **Submitted — public 0.80263** |
-| Credit Card Fraud | `credit-card-fraud/` | [scratchpad.md](./credit-card-fraud/scratchpad.md) | Planned |
+| Credit Card Fraud | `credit-card-fraud/` | [scratchpad.md](./credit-card-fraud/scratchpad.md) | **Model of record (LGBM PR-AUC 0.864)** |
 | Pittsburgh propensity | `pittsburgh-housing-model/` | [scratchpad.md](./pittsburgh-housing-model/scratchpad.md) | Planned (deep dive) |
 
 ---
